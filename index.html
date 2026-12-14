@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestro intercambio</title>
+<meta name="claude:search" content="Invitación navideña en español para un intercambio de regalos de pareja. Tiene un boleto con los detalles, reglas en broma, una carta romántica y dos botones: aceptar, que lanza confeti, y rechazar, que huye del cursor. Estilo de noche de invierno con nieve, verde pino, rojo y dorado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Figtree:wght@400;600;800&family=Gloock&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Plan: noche de invierno. Columna angosta, boleto de papel sobre verde pino, nieve detrás. Un solo tema, a propósito. */
+  --pino:#10302a; --pino-2:#1b473d; --papel:#fbf3e4; --tinta:#2a2320; --arandano:#b3243b; --oro:#e0b04a; --tenue:#7d6f63;
+  --display:"Gloock",Georgia,serif; --cuerpo:"Figtree",system-ui,sans-serif; --mano:"Caveat","Segoe Script",cursive;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--pino);color:var(--papel);font:400 17px/1.6 var(--cuerpo);overflow-x:hidden}
+h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+main{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:40px 18px 72px;display:flex;flex-direction:column;gap:28px}
+#nieve,#confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#nieve{z-index:0}#confeti{z-index:5}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="nieve" aria-hidden="true"></canvas>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<main>
+
+<style>
+.portada{padding-top:12px}
+.sello{display:inline-block;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--pino);background:var(--oro);padding:5px 12px;border-radius:99px;transform:rotate(-2deg)}
+.portada h1{font-size:clamp(40px,10vw,68px);line-height:1.02;margin:18px 0 14px}
+.portada h1 em{font-style:normal;color:var(--oro)}
+.portada p{margin:0;max-width:52ch;color:#d9e4dc}
+</style>
+<header class="portada">
+  <span class="sello">Invitación oficial · cupo: 2</span>
+  <h1>Nuestro pequeño <em>intercambio</em></h1>
+  <p>La lista de invitados fue revisada con mucho cuidado y quedó así: tú y yo.</p>
+</header>
+
+<style>
+.boleto{background:var(--papel);color:var(--tinta);border-radius:14px;padding:26px 24px;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.boleto::before,.boleto::after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--pino);transform:translateY(-50%)}
+.boleto::before{left:-13px}.boleto::after{right:-13px}
+.boleto h2{font-size:26px;margin-bottom:14px}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:0;padding-bottom:20px;border-bottom:2px dashed #d8c9ae}
+.datos dt{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue)}
+.datos dd{margin:2px 0 0;font-weight:600}
+.reglas{margin:18px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.reglas li::marker{color:var(--arandano);font-weight:800}
+</style>
+<section class="boleto" aria-labelledby="t-boleto">
+  <h2 id="t-boleto">Boleto para una persona (tú)</h2>
+  <dl class="datos">
+    <div><dt>Participantes</dt><dd>2, contándonos a los dos</dd></div>
+    <div><dt>A quién le regalas</dt><dd>A mí. El sorteo fue auditado.</dd></div>
+    <div><dt>Quién te regala</dt><dd>Yo. Qué coincidencia.</dd></div>
+    <div><dt>Cuándo y dónde</dt><dd>En mi departamento. Fecha por confirmar.</dd></div>
+  </dl>
+  <ol class="reglas">
+    <li>La cena la preparo yo.</li>
+    <li>La película de esa noche la escoges tú.</li>
+    <li>La entrega incluye abrazo.</li>
+    <li>Prohibido reírse de cómo envuelvo.</li>
+  </ol>
+</section>
+
+<style>
+.carta{background:var(--pino-2);border-radius:14px;padding:28px 24px;border:1px solid rgba(224,176,74,.35)}
+.carta h2{font-size:24px;color:var(--oro);margin-bottom:10px}
+.carta p{font-family:var(--mano);font-size:25px;line-height:1.35;margin:0 0 14px;max-width:46ch}
+.carta .firma{font-weight:700;color:var(--oro);margin:0}
+</style>
+<section class="carta" aria-labelledby="t-carta">
+  <h2 id="t-carta">Unas palabras para ti</h2>
+  <p>Hermosa: dicen que un intercambio son dos regalos que cambian de manos. Yo creo que es el pretexto que encontró diciembre para sentarnos frente a frente.</p>
+  <p>Quiero estar ahí cuando te gane la sonrisa, esa que brilla más que todas las luces de diciembre, oír tu risa cuando descubras lo mal que envuelvo, y quedarme después en esa calma tibia donde la noche se alarga y nadie mira el reloj.</p>
+  <p>Lo que traiga el papel es lo de menos. Yo me quedo con el instante: tus manos deshaciendo el moño, el frío allá afuera y nosotros aquí adentro. Ese momento todavía no llega y ya es lo más bonito que me han regalado.</p>
+  <p class="firma">Con todo mi cariño, Daniel</p>
+</section>
+
+<style>
+.respuesta{text-align:center}
+.respuesta h2{font-size:clamp(28px,7vw,40px);margin-bottom:6px}
+.respuesta .nota{margin:0;color:#d9e4dc}
+.arena{position:relative;height:210px;margin-top:14px;border-radius:14px;border:2px dashed rgba(251,243,228,.25)}
+.btn{position:absolute;border:0;border-radius:99px;font-weight:800;padding:14px 26px;white-space:nowrap;transition:left .22s ease,top .22s ease,transform .22s ease}
+#si{left:50%;top:50%;transform:translate(-110%,-50%) scale(var(--s,1));background:var(--arandano);color:#fff;font-size:19px;box-shadow:0 8px 0 #7c1526}
+#si:active{box-shadow:0 3px 0 #7c1526;margin-top:5px}
+#no{left:50%;top:50%;transform:translate(15%,-50%);background:transparent;color:var(--papel);border:2px solid var(--papel);font-size:16px}
+#no.suelto{transform:none}
+.marcador{min-height:1.6em;margin:12px 0 0;font-weight:600;color:var(--oro)}
+.fiesta{background:var(--papel);color:var(--tinta);border-radius:14px;padding:30px 22px;margin-top:14px}
+.fiesta h2{color:var(--arandano)}
+.fiesta p{margin:8px auto 0;max-width:44ch}
+[hidden]{display:none!important}
+</style>
+<section class="respuesta" aria-labelledby="t-resp">
+  <div id="pregunta">
+    <h2 id="t-resp">¿Aceptas la invitación?</h2>
+    <p class="nota">Tómate tu tiempo. Las dos opciones son igual de válidas.*</p>
+    <div class="arena" id="arena">
+      <button class="btn" id="si" type="button">Aceptar</button>
+      <button class="btn" id="no" type="button">Rechazar</button>
+    </div>
+    <p class="marcador" id="marcador" aria-live="polite"></p>
+    <p class="nota"><small>*Una de las dos opciones presenta fallas técnicas imposibles de arreglar.</small></p>
+  </div>
+  <div class="fiesta" id="fiesta" hidden tabindex="-1">
+    <h2>¡Sabía que dirías que sí!</h2>
+    <p>Queda confirmada tu asistencia a nuestro intercambio. Tu lugar está apartado y tu regalo también.</p>
+    <p><strong>Siguiente paso:</strong> mándame tu lista de regalos y yo escojo uno de ahí. Pon todos los que quieras, no hay límite.</p>
+  </div>
+</section>
+
+</main>
+<script>
+(function(){
+  var calmado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Nieve ---- */
+  var nv = document.getElementById('nieve'), nx = nv.getContext('2d'), copos = [];
+  function medir(c){ c.width = innerWidth; c.height = innerHeight; }
+  function sembrar(){ copos = []; var n = Math.min(90, Math.round(innerWidth/9));
+    for (var i=0;i<n;i++) copos.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.2+.6,v:Math.random()*.6+.25,d:Math.random()*6.28}); }
+  function pintarNieve(){
+    nx.clearRect(0,0,nv.width,nv.height); nx.fillStyle='rgba(251,243,228,.75)';
+    copos.forEach(function(c){
+      nx.beginPath(); nx.arc(c.x,c.y,c.r,0,6.28); nx.fill();
+      if(!calmado){ c.y+=c.v; c.d+=.01; c.x+=Math.sin(c.d)*.3; if(c.y>nv.height+4){c.y=-4;c.x=Math.random()*nv.width;} }
+    });
+    if(!calmado) requestAnimationFrame(pintarNieve);
+  }
+  medir(nv); sembrar(); pintarNieve();
+
+  /* ---- Botón que huye ---- */
+  var arena = document.getElementById('arena'), si = document.getElementById('si'), no = document.getElementById('no'),
+      marcador = document.getElementById('marcador'), intentos = 0, rendido = false, ultimo = 0;
+  var frases = ['¿Segura?','Piénsalo bien','Uy, por poquito','Este botón hace cardio','Ya te vi las intenciones','Casi, casi','Mejor el otro, ¿no?','Ok, ya me cansé'];
+
+  function huir(){
+    if (rendido) return;
+    var ahora = Date.now(); if (ahora - ultimo < 400) return; ultimo = ahora;
+    intentos++;
+    if (intentos > frases.length){ rendirse(); return; }
+    no.textContent = frases[intentos-1];
+    no.classList.add('suelto');
+    var a = arena.getBoundingClientRect(), s = si.getBoundingClientRect(), w = no.offsetWidth, h = no.offsetHeight, x, y, k = 0;
+    do {
+      x = 6 + Math.random()*Math.max(1, a.width - w - 12);
+      y = 6 + Math.random()*Math.max(1, a.height - h - 12);
+      k++;
+    } while (k < 40 && x < s.right - a.left + 10 && x + w > s.left - a.left - 10 && y < s.bottom - a.top + 10 && y + h > s.top - a.top - 10);
+    no.style.left = x + 'px'; no.style.top = y + 'px';
+    si.style.setProperty('--s', Math.min(1.35, 1 + intentos*.045));
+  }
+  function rendirse(){
+    rendido = true; ultimo = Date.now();
+    no.textContent = 'Aceptar (otra vez)';
+    no.style.background = 'var(--oro)'; no.style.color = 'var(--pino)'; no.style.borderColor = 'var(--oro)';
+    marcador.textContent = 'El botón de rechazar renunció a su puesto.';
+  }
+  no.addEventListener('pointerenter', huir);
+  no.addEventListener('pointerdown', function(e){ if(!rendido){ e.preventDefault(); huir(); } });
+  no.addEventListener('focus', function(){ if(!rendido && no.matches(':focus-visible')) huir(); });
+  no.addEventListener('click', function(){ if (rendido && Date.now() - ultimo > 400) aceptar(); else huir(); });
+  si.addEventListener('click', aceptar);
+
+  /* ---- Aceptar ---- */
+  var cf = document.getElementById('confeti'), cx = cf.getContext('2d'), piezas = [];
+  function aceptar(){
+    document.getElementById('pregunta').hidden = true;
+    var f = document.getElementById('fiesta'); f.hidden = false; f.focus();
+    if (calmado) return;
+    medir(cf);
+    var colores = ['#b3243b','#e0b04a','#fbf3e4','#3f8f6b','#f08aa0'];
+    for (var i=0;i<170;i++) piezas.push({x:cf.width/2,y:cf.height*.55,vx:(Math.random()-.5)*16,vy:-Math.random()*17-4,
+      t:Math.random()*8+5,c:colores[i%colores.length],g:Math.random()*6.28,vg:(Math.random()-.5)*.4});
+    requestAnimationFrame(pintarConfeti);
+  }
+  function pintarConfeti(){
+    cx.clearRect(0,0,cf.width,cf.height);
+    piezas = piezas.filter(function(p){ return p.y < cf.height + 30; });
+    piezas.forEach(function(p){
+      p.vy += .38; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.g += p.vg;
+      cx.save(); cx.translate(p.x,p.y); cx.rotate(p.g); cx.fillStyle = p.c; cx.fillRect(-p.t/2,-p.t/4,p.t,p.t/2); cx.restore();
+    });
+    if (piezas.length) requestAnimationFrame(pintarConfeti);
+  }
+
+  addEventListener('resize', function(){ medir(nv); sembrar(); if (calmado) pintarNieve(); });
+})();
+</script>
+</body>
+</html>
